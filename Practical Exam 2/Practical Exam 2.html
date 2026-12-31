@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Courses</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e9f0f5;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        /* Main container */
+        .container {
+            background-color: #dce9ed;
+            border: 3px solid #253b9b;
+            border-radius: 15px;
+            padding: 15px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* Header */
+        header {
+            background-color: #2510a0;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        header img {
+            width: 55px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        header p {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 0;
+            border-left: 2px solid white;
+            padding-left: 20px;
+        }
+
+        /* Cards container */
+        .courses {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        /* Individual cards */
+        .card {
+            flex: 1;
+            background-color: white;
+            border: 2px solid #b8c8d5;
+            border-radius: 15px;
+            padding: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.04);
+            box-shadow: 0px 5px 15px gray;
+        }
+
+        /* Course image */
+        .course-img {
+            width: 100%;
+            height: 115px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        /* Different course backgrounds */
+        .card1 .course-img {
+            background-color: #c9eff5;
+        }
+
+        .card2 .course-img {
+            background-color: #e1d9f1;
+        }
+
+        .card3 .course-img {
+            background-color: #e2f5ce;
+        }
+
+        /* Course heading */
+        .topic {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 12px 0;
+            padding: 8px;
+            border-radius: 8px;
+            color: #172c58;
+        }
+
+        /* Individual topic colours */
+        .card1 .topic {
+            background-color: lightblue;
+        }
+
+        .card2 .topic {
+            background-color: #c9b4e8;
+        }
+
+        .card3 .topic {
+            background-color: lightgreen;
+        }
+
+        /* Duration and price */
+        .details {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .details img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .details p {
+            margin: 0;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #cccccc;
+            margin: 12px 0;
+        }
+
+        /* Description */
+        .description {
+            font-size: 13px;
+            font-weight: bold;
+            min-height: 40px;
+            color: #333;
+        }
+
+        /* Enroll button */
+        button {
+            background-color: #3211b5;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background-color: #160477;
+        }
+
+        /* Responsive layout */
+        @media (max-width: 600px) {
+            .courses {
+                flex-direction: column;
+            }
+
+            header p {
+                font-size: 22px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <img src="Graduation Cap.webp" alt="Graduation Cap">
+            <p>Available Courses</p>
+        </header>
+
+        <div class="courses">
+
+            <!-- Web Development -->
+            <div class="card card1">
+
+                <img class="course-img" src="Code.png" alt="Web Development">
+
+                <p class="topic">Web Development</p>
+
+                <div class="details">
+                    <img src="time.png" alt="Time">
+                    <p>3 Months</p>
+                </div>
+
+                <div class="details">
+                    <img src="Ruppee.jpg" alt="Price">
+                    <p>2,999</p>
+                </div>
+
+                <hr>
+
+                <p class="description">
+                    Learn HTML, CSS and more to build amazing websites.
+                </p>
+
+                <button>Enroll Now</button>
+
+            </div>
+
+
+            <!-- Data Science -->
+            <div class="card card2">
+
+                <img class="course-img" src="Graph.jpg" alt="Data Science">
+
+                <p class="topic">Data Science</p>
+
+                <div class="details">
+                    <img src="time.png" alt="Time">
+                    <p>4 Months</p>
+                </div>
+
+                <div class="details">
+                    <img src="Ruppee.jpg" alt="Price">
+                    <p>3,499</p>
+                </div>
+
+                <hr>
+
+                <p class="description">
+                    Explore data and build smart solutions.
+                </p>
+
+                <button>Enroll Now</button>
+
+            </div>
+
+
+            <!-- Java Programming -->
+            <div class="card card3">
+
+                <img class="course-img" src="OIP.webp" alt="Java Programming">
+
+                <p class="topic">Java Programming</p>
+
+                <div class="details">
+                    <img src="time.png" alt="Time">
+                    <p>3 Months</p>
+                </div>
+
+                <div class="details">
+                    <img src="Ruppee.jpg" alt="Price">
+                    <p>2,499</p>
+                </div>
+
+                <hr>
+
+                <p class="description">
+                    Start your journey with Java programming.
+                </p>
+
+                <button>Enroll Now</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
