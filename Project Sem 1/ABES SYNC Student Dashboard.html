@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABES Sync</title>
+</head>
+<body>
+<link rel="stylesheet" href="ABES Sync.css">
+<header class="header">
+  <div class="brand">
+    <img src="ABES-Engineering-College.jpg" alt="ABES logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+    <div class="brand-fallback" style="display:none">A</div>
+    <div><div class="brand-name">ABES Sync</div><div class="brand-sub">STUDENT DASHBOARD</div></div>
+  </div>
+  <div class="menu-area">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <select name="Menu" id="0001-menu" class="header-menu" aria-label="Dashboard menu" hidden>
+      <option value="" selected disabled>Menu</option>
+      <option value="about">About</option>
+      <option value="achievements">Achievements</option>
+      <option value="connect">Connect to local computer</option>
+      <option value="assignments">Assignments</option>
+      <option value="holistics">Holistics</option>
+      <option value="happening">What's happening</option>
+      <option value="talk">Connect to Mentors</option>
+    </select>
+  </div>
+  <nav class="nav">
+    <a class="active" href="#attendance">Attendance</a>
+    <a href="#study">Study</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <!-- Four sidebar divs: add your own content or links inside these. -->
+    <div class="side-item"><span class="side-icon">◉</span>Profile</div>
+    <div class="side-item"><span class="side-icon">▣</span>My Section</div>
+    <div class="side-item"><span class="side-icon">⚙</span>Settings</div>
+    <div class="sidebar-spacer"></div>
+    <div class="side-item"><span class="side-icon">↪</span>Logout</div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <section class="welcome">
+      <div><h1>Welcome Back!</h1><p>Here's what's happening with your academics.</p></div>
+      <div class="date-chip" id="todayDate"></div>
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="card" id="study">
+        <div class="card-head"><h2>Your Tasks</h2><span class="small-label" id="taskCount">0 / 5 completed</span></div>
+        <div class="task-list" id="taskList">
+          <label class="check-row"><input type="checkbox"><span>Complete Web Designing assignment</span></label>
+          <label class="check-row"><input type="checkbox"><span>Revise C++ programming</span></label>
+          <label class="check-row"><input type="checkbox"><span>Prepare Maths notes</span></label>
+          <label class="check-row"><input type="checkbox"><span>Review Electronics practical</span></label>
+          <label class="check-row"><input type="checkbox"><span>Check upcoming submissions</span></label>
+        </div>
+        <div class="progress-line"><div class="progress-fill" id="taskProgress"></div></div>
+        <div class="progress-caption"><span>Task progress</span><span id="taskPercent">0%</span></div>
+      </section>
+
+      <section class="card" id="attendance">
+        <div class="card-head"><h2>Your Attendance</h2><span class="small-label">Mark your classes</span></div>
+        <div class="attendance-list" id="attendanceList">
+          <label class="check-row"><input type="checkbox"><span>Mathematics</span></label>
+          <label class="check-row"><input type="checkbox"><span>Programming in C++</span></label>
+          <label class="check-row"><input type="checkbox"><span>Electronics</span></label>
+          <label class="check-row"><input type="checkbox"><span>Web Designing</span></label>
+          <label class="check-row"><input type="checkbox"><span>Design Thinking</span></label>
+          <label class="check-row"><input type="checkbox"><span>Soft Skills</span></label>
+        </div>
+        <div class="attendance-summary"><span>Classes marked present</span><strong id="attendanceCount">0 / 6</strong></div>
+      </section>
+
+      <section class="card continue-box">
+        <div class="continue-icon">📚</div>
+        <h2>Continue From Where You Left</h2>
+        <p>Pick up your learning from your last visited subject, lecture or study material.</p>
+        <a class="action-link" href="#study">Continue Learning →</a>
+      </section>
+
+      <section class="card timetable-card">
+        <h2>Timetable</h2>
+        <div class="table-wrap">
+          <table class="timetable">
+            <caption>Weekly Class Timetable</caption>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>8:50–9:40</th>
+                <th>9:40–10:30</th>
+                <th>10:40–11:30</th>
+                <th>11:30–12:20</th>
+                <th>12:20–1:10</th>
+                <th colspan="2">1:10–2:00</th>
+                <th>2:00–2:50</th>
+                <th>2:50–3:40</th>
+                <th>3:40–4:30</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Monday</th>
+                <td>25CS101</td><td>25EC101</td><td>25ME101</td><td>25AS102</td><td>25HU102</td>
+                <td colspan="2" class="lunch">Lunch</td><td>25VA101</td><td colspan="2">25ME151</td>
+              </tr>
+              <tr>
+                <th scope="row">Tuesday</th>
+                <td>25AS102</td><td>25HU101</td><td>25EC101</td><td>25HU102</td><td>25ME101</td>
+                <td colspan="2" class="lunch">Lunch</td><td>25AS102</td>
+                <td colspan="2">
+                  <table class="group-table">
+                    <tbody>
+                      <tr><td>Group 1</td><td>Group 2</td></tr>
+                      <tr><td>KCLG-05</td><td>KCLG-06</td></tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Wednesday</th>
+                <td colspan="2">25HU151</td><td>25AS102</td><td>25ME101</td><td>25CS101</td>
+                <td colspan="2" class="lunch">Lunch</td><td>25EC101</td><td>Mentor Mentee</td><td>—</td>
+              </tr>
+              <tr>
+                <th scope="row">Thursday</th>
+                <td>25ME101</td><td>25CS101</td><td colspan="2">25EC151</td><td>25AS102</td>
+                <td colspan="2" class="lunch">Lunch</td><td>25EC101</td><td>25AS102</td><td>25HU101</td>
+              </tr>
+              <tr>
+                <th scope="row">Friday</th>
+                <td>25EC101</td><td>25HU101</td><td>25AS102</td><td>25CS101</td><td>25ME101</td>
+                <td colspan="2" class="lunch">Lunch</td><td>25HU102</td><td colspan="2">25VA151</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Resources From Subject Teacher</h2>
+        <div class="resource-list">
+          <div class="resource"><div class="resource-icon">📄</div><div><strong>Subject notes / study material</strong><span>Add teacher-provided resources here</span></div><a href="#" onclick="return false">Open</a></div>
+          <div class="resource"><div class="resource-icon">📁</div><div><strong>Assignments / reference files</strong><span>Add another resource link here</span></div><a href="#" onclick="return false">Open</a></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Important Mails and Notifications</h2>
+        <div class="notice-list">
+          <div class="notice"><span class="notice-dot"></span><div><strong>Important mail</strong><span>Add important college or faculty emails here.</span></div></div>
+          <div class="notice"><span class="notice-dot"></span><div><strong>College notification</strong><span>Add announcements, deadlines or notices here.</span></div></div>
+          <div class="notice"><span class="notice-dot"></span><div><strong>Reminder</strong><span>Add your upcoming reminders here.</span></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<footer class="footer" id="help">
+  <div>© 2026 ABES Sync</div>
+  <div><a href="#help">Contribution</a><a href="#help">Footer</a><a href="mailto:">Get Help</a></div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const headerMenu = document.getElementById('0001-menu');
+
+menuBtn.addEventListener('click', () => {
+  const isOpening = headerMenu.hidden;
+  headerMenu.hidden = !isOpening;
+  menuBtn.setAttribute('aria-expanded', String(isOpening));
+});
+
+headerMenu.addEventListener('change', () => {
+  const selectedPage = headerMenu.value;
+  // Add your page links/actions here when those pages are ready.
+  console.log('Selected menu item:', selectedPage);
+  headerMenu.hidden = true;
+  menuBtn.setAttribute('aria-expanded', 'false');
+});
+
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.menu-area')) {
+    headerMenu.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+const overlay = document.getElementById('overlay');
+function toggleSidebar(){
+  document.body.classList.toggle('sidebar-open');
+}
+overlay.addEventListener('click', toggleSidebar);
+document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => {
+  document.body.classList.remove('sidebar-open');
+}));
+
+document.getElementById('todayDate').textContent = new Date().toLocaleDateString(undefined,{
+  weekday:'long',day:'numeric',month:'long',year:'numeric'
+});
+
+const taskChecks = [...document.querySelectorAll('#taskList input[type="checkbox"]')];
+function updateTasks(){
+  const done = taskChecks.filter(c => c.checked).length;
+  const percent = Math.round(done / taskChecks.length * 100);
+  document.getElementById('taskCount').textContent = `${done} / ${taskChecks.length} completed`;
+  document.getElementById('taskProgress').style.width = percent + '%';
+  document.getElementById('taskPercent').textContent = percent + '%';
+}
+taskChecks.forEach(c => c.addEventListener('change', updateTasks));
+updateTasks();
+
+const attendanceChecks = [...document.querySelectorAll('#attendanceList input[type="checkbox"]')];
+function updateAttendance(){
+  const present = attendanceChecks.filter(c => c.checked).length;
+  document.getElementById('attendanceCount').textContent = `${present} / ${attendanceChecks.length}`;
+}
+attendanceChecks.forEach(c => c.addEventListener('change', updateAttendance));
+updateAttendance();
+</script>
+</body>
+</html>
